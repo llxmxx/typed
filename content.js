@@ -1,6 +1,7 @@
 console.log("typed is running")
 
 let noses = false;
+let cap = false;
 
 const table = {
     "😃": ":D",
@@ -16,8 +17,9 @@ const table = {
     ":3": ":3"
 }
 
-chrome.storage.local.get("noses", (result) => {
+chrome.storage.local.get(["noses", "cap"], (result) => {
     noses = result.noses;
+    cap = result.cap;
     const observer = new MutationObserver(check);
     observer.observe(document.body, {childList: true, subtree: true});
 });
@@ -30,6 +32,7 @@ function check(){
         let r = table[e.alt];
         if(r){
             if(noses && ![":3", "<3", "=)"].includes(r)) r = r[0] + '-' + r.slice(1);
+            if(cap) r = r.toUpperCase();
             e.parentElement.replaceWith(r);
         }
     }
